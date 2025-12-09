@@ -1,6 +1,10 @@
 <?php
 
 use App\Models\Category;
+use Illuminate\Support\Facades\DB;
+
+use function PHPUnit\Framework\assertArrayHasKey;
+use function PHPUnit\Framework\assertEquals;
 
 function getCategory(): Category
 {
@@ -10,10 +14,20 @@ function getCategory(): Category
 }
 
 it("should success show categories list page", function () {
-    $this
+    DB::table("categories")->insert([
+        ["name" => "test1"],
+        ["name" => "test2"],
+        ["name" => "test3"],
+    ]);
+
+    $response = $this
         ->get(route("categories.index"))
         ->assertStatus(200)
         ->assertInertia(fn($page) => $page->component("category/Index"));
+
+    assertArrayHasKey("categories", $response->inertiaProps());
+    assertEquals(3, count($response->inertiaProps()["categories"]));
+    assertEquals("test1", $response->inertiaProps()["categories"][0]["name"]);
 });
 
 it("should success show create page", function () {
@@ -25,10 +39,20 @@ it("should success show create page", function () {
 
 it("should success show edit page", function () {
     $category = getCategory();
-    $this
+
+    $response = $this
         ->get(route("categories.edit", $category))
         ->assertStatus(200)
         ->assertInertia(fn($page) => $page->component("category/Edit"));
+
+    assertArrayHasKey("category", $response->inertiaProps());
+    assertEquals($category->id, $response->inertiaProps()["category"]["id"]);
+});
+
+it("should fail show edit page", function () {
+    $this
+        ->get(route("categories.edit", 0))
+        ->assertStatus(404);
 });
 
 it("should success create new category", function () {
