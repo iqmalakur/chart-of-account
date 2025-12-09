@@ -12,8 +12,11 @@ class Transaction extends Model
         "category_name_snapshot",
         "description",
         "debit",
-        "credit"
+        "credit",
+        "date",
     ];
+
+    public $timestamps = false;
 
     public function masterCoa()
     {

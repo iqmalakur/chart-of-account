@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string("description");
             $table->integer("debit")->default(0);
             $table->integer("credit")->default(0);
-            $table->timestamps();
+            $table->date("date");
 
             $table->foreign("coa_code")->references("code")->on("master_coas");
         });
