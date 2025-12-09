@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\MasterCoaController;
+use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -12,3 +13,5 @@ Route::get('/', function () {
 Route::resource('/categories', CategoryController::class);
 
 Route::resource('/mastercoas', MasterCoaController::class);
+
+Route::resource('/transactions', TransactionController::class);
