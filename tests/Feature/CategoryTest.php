@@ -1,17 +1,9 @@
 <?php
 
-use App\Models\Category;
 use Illuminate\Support\Facades\DB;
 
 use function PHPUnit\Framework\assertArrayHasKey;
 use function PHPUnit\Framework\assertEquals;
-
-function getCategory(): Category
-{
-    return Category::create([
-        "name" => "test",
-    ]);
-}
 
 it("should success show category list page", function () {
     DB::table("categories")->insert([

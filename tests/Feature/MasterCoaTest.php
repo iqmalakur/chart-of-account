@@ -1,29 +1,12 @@
 <?php
 
-use App\Models\Category;
-use App\Models\MasterCoa;
 use Illuminate\Support\Facades\DB;
 
 use function PHPUnit\Framework\assertArrayHasKey;
 use function PHPUnit\Framework\assertEquals;
 
-function getMasterCoa(): MasterCoa
-{
-    $category = Category::create([
-        "name" => "test"
-    ]);
-
-    return MasterCoa::create([
-        "code" => "123",
-        "name" => "test",
-        "category_id" => $category->id,
-    ]);
-}
-
 it("should success show master coa list page", function () {
-    $category = Category::create([
-        "name" => "test"
-    ]);
+    $category = getCategory();
 
     DB::table("master_coas")->insert([
         ["code" => "123", "name" => "test1", "category_id" => $category->id],
@@ -43,9 +26,7 @@ it("should success show master coa list page", function () {
 });
 
 it("should success show master coa create page", function () {
-    Category::create([
-        "name" => "test"
-    ]);
+    getCategory();
 
     $response = $this
         ->get(route("mastercoas.create"))
@@ -103,9 +84,7 @@ it("should fail show master coa detail page", function () {
 });
 
 it("should success create master coa", function () {
-    $category = Category::create([
-        "name" => "test"
-    ]);
+    $category = getCategory();
 
     $body = [
         "code" => "123",

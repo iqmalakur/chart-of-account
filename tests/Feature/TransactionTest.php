@@ -1,48 +1,12 @@
 <?php
 
-use App\Models\Category;
-use App\Models\MasterCoa;
-use App\Models\Transaction;
 use Illuminate\Support\Facades\DB;
 
 use function PHPUnit\Framework\assertArrayHasKey;
 use function PHPUnit\Framework\assertEquals;
 
-function getTransactionCategory(): Category
-{
-  return Category::create([
-    "name" => "test"
-  ]);
-}
-
-function getTransactionMasterCoa(): MasterCoa
-{
-  $category = getTransactionCategory();
-
-  return MasterCoa::create([
-    "code" => "123",
-    "name" => "test",
-    "category_id" => $category->id,
-  ]);
-}
-
-function getTransaction(): Transaction
-{
-  $masterCoa = getTransactionMasterCoa();
-
-  return Transaction::create([
-    "coa_code" => $masterCoa->code,
-    "coa_name_snapshot" => $masterCoa->name,
-    "category_name_snapshot" => $masterCoa->category->name,
-    "description" => "test",
-    "debit" => 1000,
-    "credit" => 0,
-    "date" => "2022-01-01",
-  ]);
-}
-
 it('should success show transaction list page', function () {
-  $masterCoa = getTransactionMasterCoa();
+  $masterCoa = getMasterCoa();
 
   DB::table('transactions')->insert([
     [
@@ -87,7 +51,7 @@ it('should success show transaction list page', function () {
 });
 
 it('should success show transaction create page', function () {
-  getTransactionMasterCoa();
+  getMasterCoa();
 
   $response = $this
     ->get(route("transactions.create"))
@@ -126,7 +90,7 @@ it('should fail show transaction detail page', function () {
 });
 
 it('should success create new transaction', function () {
-  $masterCoa = getTransactionMasterCoa();
+  $masterCoa = getMasterCoa();
 
   $body = [
     "coa_code" => $masterCoa->code,
