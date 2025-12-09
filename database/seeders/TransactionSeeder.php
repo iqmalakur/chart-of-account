@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class TransactionSeeder extends Seeder
 {
@@ -12,6 +13,31 @@ class TransactionSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        DB::table("transactions")->insert([
+            [
+                "coa_code" => "401",
+                "description" => "Gaji Di Persuhaan A",
+                "debit" => 0,
+                "credit" => 5000000,
+                "created_at" => "01-01-2022",
+                "updated_at" => "01-01-2022",
+            ],
+            [
+                "coa_code" => "402",
+                "description" => "Gaji Ketum",
+                "debit" => 0,
+                "credit" => 7000000,
+                "created_at" => "01-02-2022",
+                "updated_at" => "01-02-2022",
+            ],
+            [
+                "coa_code" => "602",
+                "description" => "Bensin Anak",
+                "debit" => 25000,
+                "credit" => 0,
+                "created_at" => "01-10-2022",
+                "updated_at" => "01-10-2022",
+            ],
+        ]);
     }
 }
