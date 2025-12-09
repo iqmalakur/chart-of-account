@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\MasterCoa;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class MasterCoaController extends Controller
 {
@@ -12,7 +14,8 @@ class MasterCoaController extends Controller
      */
     public function index()
     {
-        //
+        $masterCoas = MasterCoa::all();
+        return Inertia::render("mastercoa/Index", compact("masterCoas"));
     }
 
     /**
@@ -20,7 +23,8 @@ class MasterCoaController extends Controller
      */
     public function create()
     {
-        //
+        $categories = Category::all();
+        return Inertia::render("mastercoa/Create", compact("categories"));
     }
 
     /**
@@ -28,7 +32,18 @@ class MasterCoaController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $masterCoa = MasterCoa::create($request->validate(([
+            "code" => "required|integer|size:3",
+            "category_id" => "required|exists:categories,id",
+            "name" => "required|string",
+        ])));
+
+        return redirect()
+            ->route("mastercoa.index")
+            ->with(
+                "success",
+                "Berhasil membuat Chart of Account baru dengan id {$masterCoa->id}"
+            );
     }
 
     /**
@@ -36,7 +51,7 @@ class MasterCoaController extends Controller
      */
     public function show(MasterCoa $masterCoa)
     {
-        //
+        return Inertia::render("mastercoa/Show", compact("masterCoa"));
     }
 
     /**
@@ -44,7 +59,8 @@ class MasterCoaController extends Controller
      */
     public function edit(MasterCoa $masterCoa)
     {
-        //
+        $categories = Category::all();
+        return Inertia::render("mastercoa/Edit", compact("masterCoa", "categories"));
     }
 
     /**
@@ -52,7 +68,17 @@ class MasterCoaController extends Controller
      */
     public function update(Request $request, MasterCoa $masterCoa)
     {
-        //
+        $masterCoa->update($request->validate([
+            "category_id" => "required|exists:categories,id",
+            "name" => "required|string",
+        ]));
+
+        return redirect()
+            ->route("mastercoa.index")
+            ->with(
+                "success",
+                "Berhasil mengubah Chart of Account baru dengan id {$masterCoa->id}"
+            );
     }
 
     /**
@@ -60,6 +86,12 @@ class MasterCoaController extends Controller
      */
     public function destroy(MasterCoa $masterCoa)
     {
-        //
+        $masterCoa->delete();
+        return redirect()
+            ->route("mastercoa.index")
+            ->with(
+                "success",
+                "Berhasil menghapus Chart of Account baru dengan id {$masterCoa->id}"
+            );
     }
 }
