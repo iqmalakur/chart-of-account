@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\MasterCoa;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class TransactionController extends Controller
 {
@@ -12,7 +14,8 @@ class TransactionController extends Controller
      */
     public function index()
     {
-        //
+        $transactions = Transaction::all();
+        return Inertia::render('transaction/Index', compact('transactions'));
     }
 
     /**
@@ -20,7 +23,8 @@ class TransactionController extends Controller
      */
     public function create()
     {
-        //
+        $masterCoas = MasterCoa::with("category")->get();
+        return Inertia::render('transaction/Create', compact('masterCoas'));
     }
 
     /**
@@ -28,7 +32,27 @@ class TransactionController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'coa_code' => 'required|string|regex:/^\d+$/|size:3|exists:master_coas,code',
+            'description' => 'required|string',
+            'debit' => 'numeric',
+            'credit' => 'numeric',
+        ]);
+
+        $masterCoa = MasterCoa::find($validated['coa_code']);
+        $snapshots = [
+            'coa_name_snapshot' => $masterCoa->name,
+            'category_name_snapshot' => $masterCoa->category->name
+        ];
+
+        $transaction = Transaction::create([...$validated, ...$snapshots]);
+
+        return redirect()
+            ->route("transactions.index")
+            ->with(
+                "success",
+                "Berhasil membuat transaksi baru dengan id {$transaction->id}"
+            );
     }
 
     /**
@@ -36,30 +60,6 @@ class TransactionController extends Controller
      */
     public function show(Transaction $transaction)
     {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Transaction $transaction)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Transaction $transaction)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Transaction $transaction)
-    {
-        //
+        return Inertia::render('transaction/Show', compact('transaction'));
     }
 }
