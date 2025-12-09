@@ -17,8 +17,8 @@ return new class extends Migration
             $table->string("coa_name_snapshot");
             $table->string("category_name_snapshot");
             $table->string("description");
-            $table->integer("debit");
-            $table->integer("credit");
+            $table->integer("debit")->default(0);
+            $table->integer("credit")->default(0);
             $table->timestamps();
 
             $table->foreign("coa_code")->references("code")->on("master_coas");
