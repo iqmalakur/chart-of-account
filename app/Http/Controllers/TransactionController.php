@@ -42,7 +42,8 @@ class TransactionController extends Controller
         $masterCoa = MasterCoa::find($validated['coa_code']);
         $snapshots = [
             'coa_name_snapshot' => $masterCoa->name,
-            'category_name_snapshot' => $masterCoa->category->name
+            'category_name_snapshot' => $masterCoa->category->name,
+            'date' => now()->format('Y-m-d'),
         ];
 
         $transaction = Transaction::create([...$validated, ...$snapshots]);
