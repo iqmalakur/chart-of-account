@@ -66,6 +66,8 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
+        $category->delete();
+
         return redirect()
             ->route("categories.index")
             ->with("success", "Berhasil menghapus kategori dengan id {$category->id}");
