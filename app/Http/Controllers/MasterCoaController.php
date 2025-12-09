@@ -92,7 +92,7 @@ class MasterCoaController extends Controller
             ->route("mastercoas.index")
             ->with(
                 "success",
-                "Berhasil mengubah Chart of Account baru dengan code {$masterCoa->code}"
+                "Berhasil mengubah Chart of Account dengan code {$masterCoa->code}"
             );
     }
 
@@ -108,7 +108,7 @@ class MasterCoaController extends Controller
             ->route("mastercoas.index")
             ->with(
                 "success",
-                "Berhasil menghapus Chart of Account baru dengan code {$masterCoa->code}"
+                "Berhasil menghapus Chart of Account dengan code {$masterCoa->code}"
             );
     }
 }
