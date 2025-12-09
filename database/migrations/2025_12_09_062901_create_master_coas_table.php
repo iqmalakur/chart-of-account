@@ -12,8 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('master_coas', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+            $table->char("code", 3)->primary();
+            $table->foreignId('category_id')->constrained();
+            $table->string("name");
         });
     }
 

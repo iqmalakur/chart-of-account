@@ -6,5 +6,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class MasterCoa extends Model
 {
-    //
+    protected $fillable = ["code", "category_id", "name"];
 }
