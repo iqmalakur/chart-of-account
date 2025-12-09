@@ -17,6 +17,7 @@ class TransactionSeeder extends Seeder
             [
                 "coa_code" => "401",
                 "coa_name_snapshot" => "Gaji Karyawan",
+                "category_name_snapshot" => "Salary",
                 "description" => "Gaji Di Persuhaan A",
                 "debit" => 0,
                 "credit" => 5000000,
@@ -26,6 +27,7 @@ class TransactionSeeder extends Seeder
             [
                 "coa_code" => "402",
                 "coa_name_snapshot" => "Gaji Ketua MPR",
+                "category_name_snapshot" => "Salary",
                 "description" => "Gaji Ketum",
                 "debit" => 0,
                 "credit" => 7000000,
@@ -35,6 +37,7 @@ class TransactionSeeder extends Seeder
             [
                 "coa_code" => "602",
                 "coa_name_snapshot" => "Bensin",
+                "category_name_snapshot" => "Transport Expense",
                 "description" => "Bensin Anak",
                 "debit" => 25000,
                 "credit" => 0,

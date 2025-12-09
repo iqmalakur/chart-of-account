@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->char("coa_code", 3);
             $table->string("coa_name_snapshot");
+            $table->string("category_name_snapshot");
             $table->string("description");
             $table->integer("debit");
             $table->integer("credit");
