@@ -16,7 +16,7 @@ const onDelete = (id: number) => {
 <template>
   <AppLayout>
     <section class="my-5 w-full">
-      <h2 class="mb-5 text-4xl font-bold dark:text-white">List Category</h2>
+      <h2 class="mb-5 text-center text-4xl font-bold dark:text-white">List Category</h2>
 
       <div v-if="flash.error" class="mb-4 rounded-lg bg-red-50 p-4 text-sm text-red-800 dark:bg-gray-800 dark:text-red-400" role="alert">
         {{ flash.error }}
