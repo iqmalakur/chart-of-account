@@ -16,6 +16,7 @@ class TransactionSeeder extends Seeder
         DB::table("transactions")->insert([
             [
                 "coa_code" => "401",
+                "coa_name_snapshot" => "Gaji Karyawan",
                 "description" => "Gaji Di Persuhaan A",
                 "debit" => 0,
                 "credit" => 5000000,
@@ -24,6 +25,7 @@ class TransactionSeeder extends Seeder
             ],
             [
                 "coa_code" => "402",
+                "coa_name_snapshot" => "Gaji Ketua MPR",
                 "description" => "Gaji Ketum",
                 "debit" => 0,
                 "credit" => 7000000,
@@ -32,6 +34,7 @@ class TransactionSeeder extends Seeder
             ],
             [
                 "coa_code" => "602",
+                "coa_name_snapshot" => "Bensin",
                 "description" => "Bensin Anak",
                 "debit" => 25000,
                 "credit" => 0,

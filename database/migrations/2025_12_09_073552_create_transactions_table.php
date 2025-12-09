@@ -14,10 +14,13 @@ return new class extends Migration
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
             $table->char("coa_code", 3);
+            $table->string("coa_name_snapshot");
             $table->string("description");
             $table->integer("debit");
             $table->integer("credit");
             $table->timestamps();
+
+            $table->foreign("coa_code")->references("code")->on("master_coas");
         });
     }
 
