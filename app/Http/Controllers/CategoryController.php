@@ -66,7 +66,20 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
-        $category->delete();
+        try {
+            $category->delete();
+        } catch (\Illuminate\Database\QueryException $e) {
+            $errorCode = $e->errorInfo[1];
+
+            if ($errorCode == 1451) {
+                // 1451 = Cannot delete or update a parent row
+                return redirect()
+                    ->route("categories.index")
+                    ->with('error', 'Data tidak dapat dihapus karena masih dipakai oleh data lain.');
+            }
+
+            throw $e;
+        }
 
         return redirect()
             ->route("categories.index")
