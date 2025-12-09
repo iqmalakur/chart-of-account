@@ -30,6 +30,12 @@ const onDelete = (id: number) => {
             <td class="px-6 py-4">{{ category.name }}</td>
             <td class="px-6 py-4">
               <a
+                :href="`/categories/${category.id}`"
+                class="me-2 rounded-sm bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800 dark:bg-green-900 dark:text-green-300"
+              >
+                Detail
+              </a>
+              <a
                 :href="`/categories/${category.id}/edit`"
                 class="me-2 rounded-sm bg-yellow-100 px-2.5 py-0.5 text-xs font-medium text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300"
               >
