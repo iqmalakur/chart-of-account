@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class CategoryController extends Controller
 {
@@ -12,7 +13,8 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        //
+        $categories = Category::all();
+        return Inertia::render("category/Index", compact("categories"));
     }
 
     /**
@@ -20,7 +22,7 @@ class CategoryController extends Controller
      */
     public function create()
     {
-        //
+        return Inertia::render("category/Create");
     }
 
     /**
@@ -28,15 +30,13 @@ class CategoryController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
+        $category = Category::create($request->validate([
+            "name" => "required|min:3",
+        ]));
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Category $category)
-    {
-        //
+        return redirect()
+            ->route("categories.index")
+            ->with("success", "Berhasil membuat kategori baru dengan id {$category->id}");
     }
 
     /**
@@ -44,7 +44,7 @@ class CategoryController extends Controller
      */
     public function edit(Category $category)
     {
-        //
+        return Inertia::render("category/Edit", compact("category"));
     }
 
     /**
@@ -52,7 +52,13 @@ class CategoryController extends Controller
      */
     public function update(Request $request, Category $category)
     {
-        //
+        $category->update($request->validate([
+            "name" => "required|min:3",
+        ]));
+
+        return redirect()
+            ->route("categories.index")
+            ->with("success", "Berhasil mengubah kategori dengan id {$category->id}");
     }
 
     /**
@@ -60,6 +66,8 @@ class CategoryController extends Controller
      */
     public function destroy(Category $category)
     {
-        //
+        return redirect()
+            ->route("categories.index")
+            ->with("success", "Berhasil menghapus kategori dengan id {$category->id}");
     }
 }
