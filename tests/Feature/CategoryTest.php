@@ -13,7 +13,7 @@ function getCategory(): Category
     ]);
 }
 
-it("should success show categories list page", function () {
+it("should success show category list page", function () {
     DB::table("categories")->insert([
         ["name" => "test1"],
         ["name" => "test2"],
@@ -30,14 +30,14 @@ it("should success show categories list page", function () {
     assertEquals("test1", $response->inertiaProps()["categories"][0]["name"]);
 });
 
-it("should success show create page", function () {
+it("should success show category create page", function () {
     $this
         ->get(route("categories.create"))
         ->assertStatus(200)
         ->assertInertia(fn($page) => $page->component("category/Create"));
 });
 
-it("should success show edit page", function () {
+it("should success show category edit page", function () {
     $category = getCategory();
 
     $response = $this
@@ -49,7 +49,7 @@ it("should success show edit page", function () {
     assertEquals($category->id, $response->inertiaProps()["category"]["id"]);
 });
 
-it("should fail show edit page", function () {
+it("should fail show category edit page", function () {
     $this
         ->get(route("categories.edit", 0))
         ->assertStatus(404);

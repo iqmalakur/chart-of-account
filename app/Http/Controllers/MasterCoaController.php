@@ -14,7 +14,7 @@ class MasterCoaController extends Controller
      */
     public function index()
     {
-        $masterCoas = MasterCoa::all();
+        $masterCoas = MasterCoa::with("category")->get();
         return Inertia::render("mastercoa/Index", compact("masterCoas"));
     }
 
@@ -33,13 +33,13 @@ class MasterCoaController extends Controller
     public function store(Request $request)
     {
         $masterCoa = MasterCoa::create($request->validate(([
-            "code" => "required|integer|size:3",
+            "code" => "required|size:3",
             "category_id" => "required|exists:categories,id",
             "name" => "required|string",
         ])));
 
         return redirect()
-            ->route("mastercoa.index")
+            ->route("mastercoas.index")
             ->with(
                 "success",
                 "Berhasil membuat Chart of Account baru dengan id {$masterCoa->id}"
@@ -49,32 +49,47 @@ class MasterCoaController extends Controller
     /**
      * Display the specified resource.
      */
-    public function show(MasterCoa $masterCoa)
+    public function show(string $code)
     {
+        $masterCoa = MasterCoa::with("category")->find($code);
+
+        if (!$masterCoa) {
+            abort(404);
+        }
+
         return Inertia::render("mastercoa/Show", compact("masterCoa"));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(MasterCoa $masterCoa)
+    public function edit(string $code)
     {
+        $masterCoa = MasterCoa::find($code);
+
+        if (!$masterCoa) {
+            abort(404);
+        }
+
         $categories = Category::all();
+
         return Inertia::render("mastercoa/Edit", compact("masterCoa", "categories"));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, MasterCoa $masterCoa)
+    public function update(Request $request, string $code)
     {
+        $masterCoa = MasterCoa::find($code);
+
         $masterCoa->update($request->validate([
             "category_id" => "required|exists:categories,id",
             "name" => "required|string",
         ]));
 
         return redirect()
-            ->route("mastercoa.index")
+            ->route("mastercoas.index")
             ->with(
                 "success",
                 "Berhasil mengubah Chart of Account baru dengan id {$masterCoa->id}"
@@ -84,11 +99,13 @@ class MasterCoaController extends Controller
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(MasterCoa $masterCoa)
+    public function destroy(string $code)
     {
+        $masterCoa = MasterCoa::find($code);
         $masterCoa->delete();
+
         return redirect()
-            ->route("mastercoa.index")
+            ->route("mastercoas.index")
             ->with(
                 "success",
                 "Berhasil menghapus Chart of Account baru dengan id {$masterCoa->id}"
